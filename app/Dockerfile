@@ -1,4 +1,6 @@
-FROM python:3.12-alpine
+FROM python:3.13-alpine
+
+RUN apk update && apk upgrade --no-cache
 
 RUN addgroup -S agentgroup && adduser -S agentuser -G agentgroup
 

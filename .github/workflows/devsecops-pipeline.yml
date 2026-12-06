@@ -12,7 +12,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build Hardened Sandbox Image
-        run: docker build -t ai-agent-sandbox:${{ github.sha }} ./app
+        run: docker build --no-cache -t ai-agent-sandbox:${{ github.sha }} ./app
 
       - name: Trivy Vulnerability Scan (Fail on CRITICAL/HIGH)
         run: |
