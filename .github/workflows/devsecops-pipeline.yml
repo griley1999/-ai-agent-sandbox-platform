@@ -8,17 +8,19 @@ jobs:
   build-and-scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
       - name: Build Hardened Sandbox Image
         run: docker build -t ai-agent-sandbox:${{ github.sha }} ./app
 
       - name: Trivy Vulnerability Scan (Fail on CRITICAL/HIGH)
-        uses: aquasecurity/trivy-action@0.24.0
-        with:
-          image-ref: ai-agent-sandbox:${{ github.sha }}
-          severity: CRITICAL,HIGH
-          exit-code: "1"
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:latest image \
+            --severity CRITICAL,HIGH \
+            --exit-code 1 \
+            ai-agent-sandbox:${{ github.sha }}
 
       - name: Lint Helm Chart
         run: helm lint ./helm/agent-sandbox
