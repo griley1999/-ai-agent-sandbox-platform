@@ -1,0 +1,16 @@
+taskId: "task-001"
+image:
+  repository: ai-agent-sandbox
+  tag: "1.0.0"
+  pullPolicy: Never
+
+resources:
+  limits:
+    cpu: "500m"
+    memory: "256Mi"
+  requests:
+    cpu: "100m"
+    memory: "64Mi"
+
+secretToken: "ephemeral-agent-token-xyz"
+blockExternalEgress: true
