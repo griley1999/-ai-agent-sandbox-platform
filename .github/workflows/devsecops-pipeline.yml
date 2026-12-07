@@ -23,8 +23,22 @@ jobs:
             --exit-code 1 \
             ai-agent-sandbox:${{ github.sha }}
 
+      - name: Generate CycloneDX SBOM (Supply Chain Security)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v $(pwd):/out \
+            aquasec/trivy:latest image \
+            --format cyclonedx \
+            --output /out/sbom.json \
+            ai-agent-sandbox:${{ github.sha }}
+
+      - name: Upload SBOM Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-cyclonedx
+          path: sbom.json
+
       - name: Setup Helm
-        uses: azure/setup-helm@v4      
+        uses: azure/setup-helm@v4
 
       - name: Lint Helm Chart
         run: helm lint ./helm/agent-sandbox

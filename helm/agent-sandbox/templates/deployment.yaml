@@ -16,7 +16,12 @@ spec:
       labels:
         app: ai-agent
         task: {{ .Values.taskId }}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/health"
     spec:
+      serviceAccountName: {{ .Release.Name }}-sa
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
