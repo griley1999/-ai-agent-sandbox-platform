@@ -7,8 +7,28 @@ terraform {
   }
 }
 
+variable "cluster_host" {
+  type = string
+}
+
+variable "cluster_ca" {
+  type = string
+}
+
+variable "client_cert" {
+  type = string
+}
+
+variable "client_key" {
+  type = string
+}
+
 provider "kubernetes" {
-  config_path = "~/.kube/config"
+  host                   = var.cluster_host
+  cluster_ca_certificate = base64decode(var.cluster_ca)
+  client_certificate     = base64decode(var.client_cert)
+  client_key             = base64decode(var.client_key)
+  insecure               = true
 }
 
 variable "task_id" {
