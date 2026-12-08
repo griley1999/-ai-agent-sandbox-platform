@@ -17,6 +17,6 @@ datasources:
     datasources:
       - name: Prometheus
         type: prometheus
-        url: http://cluster.local
+        url: http://prometheus-server.monitoring.svc.cluster.local
         access: proxy
         isDefault: true
