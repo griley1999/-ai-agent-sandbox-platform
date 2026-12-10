@@ -9,7 +9,7 @@ metadata:
   name: web-service
   namespace: gitops-prod-demo
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: web-service
