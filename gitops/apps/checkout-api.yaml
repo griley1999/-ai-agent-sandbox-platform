@@ -50,7 +50,7 @@ metadata:
   namespace: gitops-checkout
 spec:
   selector:
-    app: checkout-api-v1
+    app: checkout-api
   ports:
     - port: 80
-      targetPort: 80
+      targetPort: 8080
